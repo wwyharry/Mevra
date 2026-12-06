@@ -140,4 +140,5 @@ jobs:
     if: false
     runs-on: windows-latest
     steps:
-      - run: echo "M0 Design Spec §3.10: Windows portable PostgreSQL (Python init script) work package pending enablement"
+      - run: |
+          echo "M0 Design Spec §3.10: Windows portable PostgreSQL work package pending enablement"
