@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 610" width="1080" height="610" fill="none">
+  <defs>
+    <marker id="arr-light" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M1 1.5 L8.5 5 L1 8.5" fill="none" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Canvas -->
+  <rect x="0.5" y="0.5" width="1079" height="609" rx="16" fill="#FFFFFF" stroke="#E2E8F0"/>
+
+  <!-- ==================== TIER 1: INTERFACES ==================== -->
+  <rect x="24" y="22" width="1032" height="104" rx="12" fill="#F8FAFC" stroke="#E2E8F0"/>
+  <text x="42" y="44" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">INTERFACES · LOCAL-FIRST LOOPBACK (127.0.0.1:8760)</text>
+
+  <!-- 4 Interface Cards (each 238w, gap 14, x = 42, 294, 546, 798) -->
+  <g>
+    <rect x="42" y="56" width="238" height="56" rx="9" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="58" y="79" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">Python SDK</text>
+    <text x="58" y="99" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">from mevra import MevraClient</text>
+
+    <rect x="294" y="56" width="238" height="56" rx="9" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="310" y="79" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">Local stdio MCP</text>
+    <text x="310" y="99" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">mevra mcp · 5 governed tools</text>
+
+    <rect x="546" y="56" width="238" height="56" rx="9" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="562" y="79" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">REST API &amp; Console</text>
+    <text x="562" y="99" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">FastAPI · /recall · /console</text>
+
+    <rect x="798" y="56" width="240" height="56" rx="9" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="814" y="79" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">CLI Runtime</text>
+    <text x="814" y="99" fill="#475569" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">mevra db · serve · stop</text>
+  </g>
+
+  <!-- Connector Tier 1 -> Tier 2 -->
+  <line x1="540" y1="126" x2="540" y2="156" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr-light)"/>
+  <rect x="360" y="131" width="360" height="20" rx="10" fill="#F1F5F9"/>
+  <text x="540" y="145" text-anchor="middle" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500">Typed DTO Contracts · Idempotency Keys · Zero-Proxy Loopback</text>
+
+  <!-- ==================== TIER 2: HEXAGONAL EPISTEMIC CORE ==================== -->
+  <rect x="24" y="160" width="1032" height="122" rx="12" fill="#F0FDF4" stroke="#86EFAC"/>
+  <text x="42" y="182" fill="#059669" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">HEXAGONAL EPISTEMIC CORE · ZERO EXTERNAL MODEL CALLS INSIDE DB TRANSACTIONS (INV-016)</text>
+
+  <!-- 3 Core Cards (each 320w, gap 18, x = 42, 380, 718) -->
+  <g>
+    <rect x="42" y="194" width="320" height="74" rx="9" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="58" y="218" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">Application Services</text>
+    <text x="58" y="238" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12">Canonical Commands · Queries · Unit of Work</text>
+    <text x="58" y="256" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">Read → Compute → Write · ThreadTxnMarker</text>
+
+    <rect x="380" y="194" width="320" height="74" rx="9" fill="#FFFFFF" stroke="#10B981" stroke-width="1.5"/>
+    <text x="396" y="218" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="700">Deterministic Belief Engine</text>
+    <text x="396" y="238" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12">Pure Domain · 6 Trust Zones · Source-Group Dedup</text>
+    <text x="396" y="256" fill="#059669" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">belief-rules-v2 · epistemic × verify × avail</text>
+
+    <rect x="718" y="194" width="320" height="74" rx="9" fill="#FFFFFF" stroke="#CBD5E1"/>
+    <text x="734" y="218" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="14" font-weight="600">Single-Writer Event Ledger</text>
+    <text x="734" y="238" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12">Append-Only Canonical Sequence (ADR-0004)</text>
+    <text x="734" y="256" fill="#64748B" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10.5">PG Advisory Lock · Monotonic knowledge_seq</text>
+  </g>
+
+  <!-- Connectors Tier 2 -> Tier 3 (Left & Right planes) -->
+  <line x1="280" y1="282" x2="280" y2="314" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr-light)"/>
+  <line x1="800" y1="282" x2="800" y2="314" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr-light)"/>
+  <rect x="196" y="288" width="168" height="18" rx="9" fill="#F1F5F9"/>
+  <text x="280" y="300.5" text-anchor="middle" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500">Rebuildable Read Plane</text>
+  <rect x="708" y="288" width="184" height="18" rx="9" fill="#F1F5F9"/>
+  <text x="800" y="300.5" text-anchor="middle" fill="#334155" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10.5" font-weight="500">Governance &amp; Control Plane</text>
+
+  <!-- ==================== TIER 3: READ PLANE (LEFT) & CONTROL PLANE (RIGHT) ==================== -->
+  <!-- Left Panel: Hybrid Recall & Rebuildable Projections (x=24..530, w=506) -->
+  <rect x="24" y="318" width="506" height="150" rx="12" fill="#EEF2FF" stroke="#C7D2FE"/>
+  <text x="42" y="340" fill="#4F46E5" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">HYBRID RECALL &amp; REBUILDABLE PROJECTIONS (INV-008)</text>
+
+  <rect x="42" y="352" width="228" height="48" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="54" y="372" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Blue-Green Projectors</text>
+  <text x="54" y="390" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Lexical GIN · pgvector · Graph</text>
+
+  <rect x="284" y="352" width="228" height="48" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="296" y="372" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Local ONNX Rerank</text>
+  <text x="296" y="390" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">RRF · Claim-Index · 250ms CPU</text>
+
+  <rect x="42" y="410" width="470" height="44" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="54" y="430" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Governed ContextPackage</text>
+  <text x="500" y="429" text-anchor="end" fill="#4F46E5" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10">memory_is_data: true · no permission</text>
+  <text x="54" y="446" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10">Provenance anchors (Segment → Artifact) · Explicit conflicts &amp; unknowns · Read-your-writes</text>
+
+  <!-- Right Panel: Controlled Evolution & Verifiable Erasure (x=550..1056, w=506) -->
+  <rect x="550" y="318" width="506" height="150" rx="12" fill="#FFFBEB" stroke="#FDE68A"/>
+  <text x="568" y="340" fill="#B45309" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" letter-spacing="1.2">CONTROLLED EVOLUTION, SHADOW REPLAY &amp; ERASURE</text>
+
+  <rect x="568" y="352" width="228" height="48" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="580" y="372" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Shadow Replay S1/S2/S3</text>
+  <text x="580" y="390" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Zero future leakage (INV-004)</text>
+
+  <rect x="810" y="352" width="228" height="48" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="822" y="372" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Proposals &amp; Reversal</text>
+  <text x="822" y="390" fill="#475569" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="11">Risk R0–R4 · Compensating undo</text>
+
+  <rect x="568" y="410" width="470" height="44" rx="8" fill="#FFFFFF" stroke="#CBD5E1"/>
+  <text x="580" y="430" fill="#0F172A" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600">Verifiable Deletion &amp; Crypto-Shred</text>
+  <text x="1026" y="429" text-anchor="end" fill="#B45309" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="10">INV-010 · INV-020 (0 residue)</text>
+  <text x="580" y="446" fill="#64748B" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="10">Cross-channel Tombstone propagation · Per-Scope DEK destruction · Honest backup limits</text>
+
+  <!-- Connectors Tier 3 -> Tier 4 -->
+  <line x1="280" y1="468" x2="280" y2="498" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr-light)"/>
+  <line x1="640" y1="468" x2="640" y2="498" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr-light)"/>
+  <line x1="896" y1="468" x2="896" y2="498" stroke="#94A3B8" stroke-width="1.6" marker-end="url(#arr-light)"/>
+
+  <!-- ==================== TIER 4: SINGLE SOURCE OF TRUTH ==================== -->
+  <!-- PostgreSQL wide card (x=24..726, w=702) -->
+  <rect x="24" y="502" width="702" height="86" rx="12" fill="#0F172A" stroke="#1E293B"/>
+  <text x="44" y="527" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700">PostgreSQL 16+ / pgvector</text>
+  <text x="256" y="527" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12">Single Source of Truth · 5 Strict Schemas</text>
+
+  <!-- 5 Schema Pills -->
+  <g font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11.5" font-weight="600">
+    <rect x="44" y="542" width="122" height="30" rx="7" fill="#1E293B" stroke="#10B981" stroke-width="1.2"/>
+    <text x="105" y="561" text-anchor="middle" fill="#34D399">core (truth)</text>
+
+    <rect x="178" y="542" width="132" height="30" rx="7" fill="#1E293B" stroke="#6366F1" stroke-width="1.2"/>
+    <text x="244" y="561" text-anchor="middle" fill="#818CF8">projection</text>
+
+    <rect x="322" y="542" width="122" height="30" rx="7" fill="#1E293B" stroke="#F59E0B" stroke-width="1.2"/>
+    <text x="383" y="561" text-anchor="middle" fill="#FBBF24">evolution</text>
+
+    <rect x="456" y="542" width="118" height="30" rx="7" fill="#1E293B" stroke="#334155"/>
+    <text x="515" y="561" text-anchor="middle" fill="#E2E8F0">ops (jobs)</text>
+
+    <rect x="586" y="542" width="122" height="30" rx="7" fill="#1E293B" stroke="#334155"/>
+    <text x="647" y="561" text-anchor="middle" fill="#E2E8F0">evaluation</text>
+  </g>
+
+  <!-- Artifact Store card (x=742..1056, w=314) -->
+  <rect x="742" y="502" width="314" height="86" rx="12" fill="#0F172A" stroke="#1E293B"/>
+  <text x="762" y="527" fill="#F8FAFC" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700">Artifact Store</text>
+  <text x="762" y="549" fill="#94A3B8" font-family="-apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12">Content-Addressed Local Blobs</text>
+  <text x="762" y="569" fill="#34D399" font-family="ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace" font-size="11">Per-Scope AES-256-GCM DEK</text>
+</svg>

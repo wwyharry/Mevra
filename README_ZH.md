@@ -1,6 +1,12 @@
 <div align="center">
 
-# Mevra
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/mevra-logo-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/mevra-logo-light.svg">
+  <img alt="Mevra" src="docs/assets/mevra-logo-light.svg" width="320">
+</picture>
+
+<br/>
 
 **Memory + Vera · 面向长周期 AI Agent 的可验证、可回放、受治理认识论记忆引擎**
 
@@ -35,45 +41,13 @@
 
 Mevra 采用严格的六边形架构，以 **PostgreSQL 16+ / `pgvector`** 为唯一事实源。规范账本（`core.*`）由单写者 Advisory Lock 严格定序；所有检索索引（`projection.*`）均可无损清空并确定性重建，且绝不改变规范状态哈希（`INV-008` / `INV-011`）。
 
-```mermaid
-flowchart LR
-    subgraph Interfaces["本地优先接入层（回环版）"]
-        PY["Python SDK<br/>MevraClient"]
-        MCP["本地 stdio MCP<br/>mevra mcp"]
-        API["FastAPI REST + 控制台<br/>127.0.0.1:8760"]
-        CLI["命令行<br/>mevra"]
-    end
-
-    subgraph Core["六边形核心层"]
-        APP["应用服务层<br/>命令 · 查询 · 工作单元"]
-        DOM["纯领域层（零外部依赖）<br/>确定性信念引擎 · 稳定性 · 风险分级"]
-        LED["单写者事件账本<br/>PG Advisory Lock + knowledge_seq"]
-    end
-
-    subgraph Control["投影、演化与删除控制面"]
-        PROJ["可重建投影<br/>词法 GIN · pgvector ONNX · 图谱"]
-        RET["混合召回与本地精排<br/>RRF · 实体扩展 · ONNX Cross-Encoder"]
-        EVOL["受控演化控制面<br/>提案 · 影子 S1/S2/S3 · 补偿逆转"]
-        DEL["可验证删除引擎<br/>墓碑传播 · 信封加密销毁"]
-    end
-
-    PG[("PostgreSQL 16+ / pgvector<br/>core · projection · evolution · ops · evaluation")]
-    FS[("内容寻址本地对象存储<br/>Scope 级信封 DEK 加密")]
-
-    PY --> API
-    MCP --> PY
-    API --> APP
-    CLI --> APP
-    APP --> DOM
-    APP --> LED
-    LED --> PG
-    APP --> FS
-    PROJ --> PG
-    RET --> PG
-    EVOL --> PG
-    DEL --> PG
-    DEL --> FS
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/mevra-architecture-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/mevra-architecture-light.svg">
+    <img alt="Mevra 四层六边形系统架构图" src="docs/assets/mevra-architecture-light.svg" width="100%">
+  </picture>
+</p>
 
 > **阅读完整英文论文式白皮书**：[Mevra Technical Whitepaper](docs/paper/MEVRA_WHITEPAPER.md)（包含确定性信念状态机形式化定义、影子隔离证明、Claim-as-Retrieval-Index 消融实验及全部 23 条不变量目录）。
 

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="12" y1="8" x2="116" y2="120" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="pillar" x1="28" y1="28" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8FAFC"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="vera" x1="42" y1="36" x2="86" y2="88" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="55%" stop-color="#10B981"/>
+      <stop offset="100%" stop-color="#6366F1"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="120" height="120" rx="28" fill="url(#bg)"/>
+  <rect x="4.75" y="4.75" width="118.5" height="118.5" rx="27.25" stroke="#334155" stroke-width="1.5"/>
+  <!-- Outer M architectural pillars (immutable ledger frames) -->
+  <path d="M30 94V36C30 33.7909 31.7909 32 34 32H43.5C45.1 32 46.55 32.95 47.2 34.4L64 71.5L80.8 34.4C81.45 32.95 82.9 32 84.5 32H94C96.2091 32 98 33.7909 98 36V94C98 96.2091 96.2091 98 94 98H85.5C83.2909 98 81.5 96.2091 81.5 94V60.5L68.4 88.2C67.7 89.65 66.25 90.6 64.65 90.6H63.35C61.75 90.6 60.3 89.65 59.6 88.2L46.5 60.5V94C46.5 96.2091 44.7091 98 42.5 98H34C31.7909 98 30 96.2091 30 94Z" fill="url(#pillar)"/>
+  <!-- Center Vera (Truth) verification keystone nested cleanly in the M valley -->
+  <path d="M53.2 32H74.8C76.45 32 77.45 33.82 76.56 35.21L65.76 52.08C64.94 53.36 63.06 53.36 62.24 52.08L51.44 35.21C50.55 33.82 51.55 32 53.2 32Z" fill="url(#vera)"/>
+</svg>

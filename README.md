@@ -1,6 +1,12 @@
 <div align="center">
 
-# Mevra
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/mevra-logo-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="docs/assets/mevra-logo-light.svg">
+  <img alt="Mevra" src="docs/assets/mevra-logo-light.svg" width="320">
+</picture>
+
+<br/>
 
 **Memory + Vera · The Verifiable, Replayable Epistemic Memory Engine for Long-Horizon AI Agents**
 
@@ -35,45 +41,13 @@ Most agent memory stacks treat long-term memory as a flat vector index or an app
 
 Mevra enforces a strict hexagonal boundary backed by **PostgreSQL 16+ / `pgvector`** as the single source of truth. Canonical history (`core.*`) is append-only and sequenced by a single-writer advisory lock; every search index (`projection.*`) is deterministically rebuildable without mutating canonical truth (`INV-008`).
 
-```mermaid
-flowchart LR
-    subgraph Interfaces["Local-First Interfaces (Loopback)"]
-        PY["Python SDK<br/>MevraClient"]
-        MCP["stdio MCP Server<br/>mevra mcp"]
-        API["FastAPI REST + Console<br/>127.0.0.1:8760"]
-        CLI["CLI<br/>mevra"]
-    end
-
-    subgraph Core["Hexagonal Epistemic Core"]
-        APP["Application Services<br/>Commands · Queries · UoW"]
-        DOM["Pure Domain Engine<br/>Belief State Machine · Stability · Risk"]
-        LED["Single-Writer Event Ledger<br/>PG Advisory Lock + knowledge_seq"]
-    end
-
-    subgraph Control["Projections, Evolution & Erasure"]
-        PROJ["Rebuildable Projectors<br/>Lexical GIN · pgvector ONNX · Graph"]
-        RET["Hybrid Recall + Rerank<br/>RRF · Entity Expand · ONNX Cross-Encoder"]
-        EVOL["Controlled Evolution<br/>Proposals · Shadow S1/S2/S3 · Reversal"]
-        DEL["Verifiable Deletion<br/>Tombstones · Crypto-Shredding"]
-    end
-
-    PG[("PostgreSQL 16+ / pgvector<br/>core · projection · evolution · ops · evaluation")]
-    FS[("Content-Addressed Artifact Store<br/>Per-Scope Envelope DEK")]
-
-    PY --> API
-    MCP --> PY
-    API --> APP
-    CLI --> APP
-    APP --> DOM
-    APP --> LED
-    LED --> PG
-    APP --> FS
-    PROJ --> PG
-    RET --> PG
-    EVOL --> PG
-    DEL --> PG
-    DEL --> FS
-```
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/assets/mevra-architecture-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="docs/assets/mevra-architecture-light.svg">
+    <img alt="Mevra 4-Tier Hexagonal Architecture" src="docs/assets/mevra-architecture-light.svg" width="100%">
+  </picture>
+</p>
 
 > **Read the full paper**: [Mevra Technical Whitepaper](docs/paper/MEVRA_WHITEPAPER.md) — formal definition of the deterministic belief engine, shadow isolation proofs, Claim-as-Retrieval-Index ablation, and complete `INV-001`–`INV-023` catalog.
 
