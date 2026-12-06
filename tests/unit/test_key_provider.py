@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import stat
 import sys
 import types
@@ -55,7 +56,8 @@ class TestEnvKeyProvider:
         dek = EnvKeyProvider(tmp_path).get_or_create_dek("scope-a")
         kek_file = tmp_path / "secrets" / "kek.hex"
         assert kek_file.is_file()
-        assert stat.S_IMODE(kek_file.stat().st_mode) == 0o600
+        if os.name != "nt":
+            assert stat.S_IMODE(kek_file.stat().st_mode) == 0o600
         # 同一 KEK 文件被复用：新实例解包成功
         assert EnvKeyProvider(tmp_path).get_or_create_dek("scope-a") == dek
 
@@ -65,7 +67,8 @@ class TestEnvKeyProvider:
         EnvKeyProvider(tmp_path).get_or_create_dek("scope-a")
         wrapped_files = list((tmp_path / "secrets" / "deks").glob("*.wrapped"))
         assert len(wrapped_files) == 1
-        assert stat.S_IMODE(wrapped_files[0].stat().st_mode) == 0o600
+        if os.name != "nt":
+            assert stat.S_IMODE(wrapped_files[0].stat().st_mode) == 0o600
 
     def test_kek_text_value_derived_deterministically(
         self, tmp_path: Path, monkeypatch: pytest.MonkeyPatch

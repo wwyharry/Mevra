@@ -10,7 +10,7 @@
 
 from __future__ import annotations
 
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 
 import pytest
 from hypothesis import given, settings
@@ -220,7 +220,7 @@ class TestSubjectKeyIdempotency:
 
 class TestValidRangeContains:
     def _dt(self, epoch_seconds: int) -> datetime:
-        return datetime.fromtimestamp(epoch_seconds, tz=UTC)
+        return datetime(1970, 1, 1, tzinfo=UTC) + timedelta(seconds=epoch_seconds)
 
     @PROPERTY_SETTINGS
     @given(

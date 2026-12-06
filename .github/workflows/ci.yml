@@ -90,8 +90,9 @@ jobs:
         if: runner.os == 'macOS'
         run: |
           brew install pgvector
-          PG_FORMULA=$(brew deps --installed pgvector | grep '^postgresql' | sort -V | tail -n 1)
+          PG_FORMULA=$(brew list pgvector | grep -oE 'postgresql@[0-9]+' | sort -V | tail -n 1)
           echo "Using Homebrew PostgreSQL formula matching pgvector: $PG_FORMULA"
+          brew install "$PG_FORMULA" || true
           PG_PREFIX=$(brew --prefix "$PG_FORMULA")
           brew services start "$PG_FORMULA"
           for i in $(seq 1 60); do
