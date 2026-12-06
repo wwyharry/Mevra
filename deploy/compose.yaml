@@ -1,0 +1,61 @@
+# Local deployment topology: PostgreSQL 17 + pgvector 0.8.x, with optional full-stack API container.
+#
+# Usage:
+#   1) Start PostgreSQL only (local dev & pytest):
+#        docker compose -f deploy/compose.yaml up -d postgres
+#   2) Start full local stack (PostgreSQL + auto-migrations + loopback API/console on 127.0.0.1:8760):
+#        docker compose -f deploy/compose.yaml --profile full up -d --build
+#   3) Stop:
+#        docker compose -f deploy/compose.yaml --profile full down        # keep volumes
+#        docker compose -f deploy/compose.yaml --profile full down -v     # remove volumes
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg17
+    container_name: agent-memory-postgres
+    environment:
+      POSTGRES_USER: agent_memory_migrator
+      POSTGRES_PASSWORD: agent_memory_dev
+      POSTGRES_DB: agent_memory_dev
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale=C"
+    ports:
+      # Strictly loopback-bound by default (see SECURITY.md)
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - agent_memory_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U agent_memory_migrator -d agent_memory_dev"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+      start_period: 10s
+
+  agent-memory:
+    profiles: ["full"]
+    build:
+      context: ..
+      dockerfile: Dockerfile
+    container_name: agent-memory-api
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      AGENT_MEMORY_ADMIN_DSN: postgresql://agent_memory_migrator:agent_memory_dev@postgres:5432/postgres
+      AGENT_MEMORY_DB_NAME: agent_memory_dev
+      AGENT_MEMORY_DB_ROLE: agent_memory
+      AGENT_MEMORY_DB_PASSWORD: agent_memory_dev
+      AGENT_MEMORY_DATABASE__DSN: postgresql://agent_memory:agent_memory_dev@postgres:5432/agent_memory_dev
+      AGENT_MEMORY_API__HOST: "0.0.0.0"
+      AGENT_MEMORY_API__PORT: "8760"
+      AGENT_MEMORY_MODELS__MODE: dev
+      AGENT_MEMORY_MODELS__ADAPTER: deterministic_stub
+      AGENT_MEMORY_MODELS__EMBEDDING_ADAPTER: auto
+    ports:
+      # Mapped strictly to host loopback 127.0.0.1:8760 (see SECURITY.md)
+      - "127.0.0.1:8760:8760"
+    volumes:
+      - agent_memory_data:/var/lib/agent-memory
+
+volumes:
+  agent_memory_pgdata:
+  agent_memory_data:

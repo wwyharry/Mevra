@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mevra · Minimal Console</title>
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 14px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif;
+         margin: 0; padding: 24px; max-width: 1200px; margin-inline: auto; }
+  h1 { font-size: 20px; margin: 0 0 4px; }
+  h2 { font-size: 16px; margin: 20px 0 8px; }
+  .muted { opacity: .65; }
+  .bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: end; margin: 16px 0; }
+  label { display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
+  input, select, textarea, button { font: inherit; padding: 6px 8px; border-radius: 6px;
+         border: 1px solid color-mix(in srgb, currentColor 30%, transparent); background: transparent; color: inherit; }
+  button { cursor: pointer; background: color-mix(in srgb, currentColor 8%, transparent); }
+  button.primary { background: #2563eb; color: #fff; border-color: #2563eb; }
+  button.danger { background: #b91c1c; color: #fff; border-color: #b91c1c; }
+  table { width: 100%; border-collapse: collapse; margin: 8px 0; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent); vertical-align: top; }
+  th { font-weight: 600; font-size: 12px; opacity: .75; }
+  tr.clickable { cursor: pointer; }
+  tr.clickable:hover { background: color-mix(in srgb, currentColor 6%, transparent); }
+  .pill { display: inline-block; padding: 0 8px; border-radius: 999px; font-size: 12px;
+          border: 1px solid color-mix(in srgb, currentColor 30%, transparent); }
+  .pill.ok { border-color: #16a34a; color: #16a34a; }
+  .pill.bad { border-color: #dc2626; color: #dc2626; }
+  .pill.warn { border-color: #d97706; color: #d97706; }
+  .panel { border: 1px solid color-mix(in srgb, currentColor 20%, transparent); border-radius: 10px; padding: 14px; margin: 12px 0; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+  code { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; word-break: break-all; }
+  .hidden { display: none; }
+  .diff-old { color: #b45309; }
+  .diff-new { color: #15803d; }
+  .toast { position: fixed; right: 16px; bottom: 16px; padding: 10px 14px; border-radius: 8px;
+           background: #111; color: #fff; opacity: .95; }
+</style>
+</head>
+<body>
+<h1>Mevra · Minimal Console</h1>
+<div class="muted">M4 Console: Diff Inspection · Approve/Reject · Pin · Reversal. Loopback only; memory content is untrusted data, and actions here do not grant privileges.</div>
+
+<div class="bar">
+  <label>Scope ID<input id="scope" placeholder="UUID (leave blank to list all)" size="40"></label>
+  <label>Operator Actor ID<input id="actor" placeholder="Real user Actor UUID" size="40"></label>
+  <label>Status<select id="status">
+    <option value="">All</option>
+    <option>proposed</option><option>validating</option><option>approval_pending</option>
+    <option>approved</option><option>active</option><option>rejected</option>
+  </select></label>
+  <button class="primary" onclick="loadProposals()">Refresh Proposals</button>
+</div>
+
+<div class="panel">
+  <h2 style="margin-top:0">Evolution Proposals</h2>
+  <table>
+    <thead><tr><th>Proposal</th><th>Status</th><th>Risk</th><th>Baseline</th><th>Created At</th></tr></thead>
+    <tbody id="proposals"><tr><td colspan="5" class="muted">Click "Refresh Proposals" to load</td></tr></tbody>
+  </table>
+</div>
+
+<div id="detail" class="hidden">
+  <div class="panel">
+    <h2 style="margin-top:0">Proposal Detail <span id="detail-id" class="muted"></span></h2>
+    <div id="detail-meta" class="grid"></div>
+    <h2>Operations &amp; Diffs (Expected Head vs. Current Head)</h2>
+    <table>
+      <thead><tr><th>#</th><th>Operator</th><th>Target</th><th>Expected Head</th><th>Current Head</th><th>Diff</th></tr></thead>
+      <tbody id="operations"></tbody>
+    </table>
+    <h2>Evaluations (Dual-Panel Gates)</h2>
+    <div id="evaluations" class="grid"></div>
+    <h2>Approvals</h2>
+    <table><thead><tr><th>Timestamp</th><th>Decision</th><th>Risk Override</th><th>Candidate Hash</th><th>Reason</th></tr></thead>
+      <tbody id="approvals"></tbody></table>
+    <h2>Decision</h2>
+    <div class="bar">
+      <label>Decision<select id="decision">
+        <option>approved</option><option>rejected</option>
+        <option>scope_reduced</option><option>changes_requested</option>
+      </select></label>
+      <label>Reason<input id="decide-reason" size="40" placeholder="Decision rationale (optional)"></label>
+      <label>Approved Risk Level<select id="risk">
+        <option value="">(Same as proposal)</option><option>R0</option><option>R1</option>
+        <option>R2</option><option>R3</option><option>R4</option>
+      </select></label>
+      <button class="primary" onclick="decideProposal()">Submit Decision</button>
+      <button onclick="commitProposal()">Commit (Approved)</button>
+      <button class="danger" onclick="requestReversal()">Request Reversal</button>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <h2 style="margin-top:0">Pin / Semantic View</h2>
+  <div class="bar">
+    <label>Target Type<select id="pin-type">
+      <option>claim</option><option>claim_version</option><option>pattern</option><option>procedure</option>
+    </select></label>
+    <label>Target ID<input id="pin-target" size="40"></label>
+    <label>Action<select id="pin-status"><option>pinned</option><option>unpinned</option></select></label>
+    <button onclick="pinTarget()">Submit Pin Assertion</button>
+    <label>Claim ID (Inspect Semantics)<input id="claim-lookup" size="40"></label>
+    <button onclick="loadClaim()">Inspect Claim</button>
+  </div>
+  <pre id="claim-view" class="muted" style="white-space:pre-wrap"></pre>
+</div>
+
+<script>
+const $ = (id) => document.getElementById(id);
+const uuid = () => crypto.randomUUID();
+
+function sid() { return $("scope").value.trim(); }
+function aid() {
+  const v = $("actor").value.trim();
+  if (!v) { toast("Please enter Operator Actor ID (real user) first", true); throw new Error("actor required"); }
+  return v;
+}
+function toast(msg, bad) {
+  const el = document.createElement("div");
+  el.className = "toast"; el.style.background = bad ? "#b91c1c" : "#111";
+  el.textContent = msg; document.body.appendChild(el);
+  setTimeout(() => el.remove(), 4000);
+}
+async function api(path, opts) {
+  const resp = await fetch(path, opts);
+  const text = await resp.text();
+  let data; try { data = JSON.parse(text); } catch { data = text; }
+  if (!resp.ok) {
+    const msg = data && data.detail ? `${data.error_code || resp.status}: ${data.detail}` : text;
+    throw new Error(msg);
+  }
+  return data;
+}
+
+async function loadProposals() {
+  const params = new URLSearchParams();
+  if (sid()) params.set("scope_id", sid());
+  if ($("status").value) params.set("status", $("status").value);
+  try {
+    const data = await api(`/console/api/proposals?${params}`);
+    const rows = data.proposals || [];
+    $("proposals").innerHTML = rows.length ? "" :
+      '<tr><td colspan="5" class="muted">No proposals</td></tr>';
+    for (const p of rows) {
+      const tr = document.createElement("tr");
+      tr.className = "clickable";
+      tr.innerHTML = `<td><code>${p.proposal_id}</code></td>
+        <td><span class="pill ${statusClass(p.status)}">${p.status}</span></td>
+        <td>${p.risk_level || "-"}</td><td>${p.baseline_seq}</td>
+        <td class="muted">${p.recorded_at || ""}</td>`;
+      tr.onclick = () => openDetail(p.proposal_id);
+      $("proposals").appendChild(tr);
+    }
+  } catch (e) { toast(e.message, true); }
+}
+
+function statusClass(s) {
+  if (["active"].includes(s)) return "ok";
+  if (["rejected", "failed", "reversed"].includes(s)) return "bad";
+  if (["approval_pending", "validating", "evaluating", "committing"].includes(s)) return "warn";
+  return "";
+}
+
+let currentProposal = null;
+async function openDetail(id) {
+  try {
+    const d = await api(`/console/api/proposals/${id}`);
+    currentProposal = d.proposal;
+    $("detail").classList.remove("hidden");
+    $("detail-id").textContent = id;
+    $("detail-meta").innerHTML = `
+      <div>Status: <span class="pill ${statusClass(d.proposal.status)}">${d.proposal.status}</span></div>
+      <div>Risk: ${d.proposal.risk_level}</div>
+      <div>Candidate Hash: <code>${d.proposal.candidate_hash}</code></div>
+      <div>Baseline: ${d.proposal.baseline_seq}</div>
+      <div>Rejection Criteria: <code>${JSON.stringify(d.proposal.rejection_criteria_json)}</code></div>
+      <div>Impact: ${d.impact ? (d.impact.truncated ? "⚠ Truncated (R2+ must not be auto-approved)" : `Nodes ${d.impact.node_count} / Depth ${d.impact.max_depth}`) : "Not analyzed"}</div>`;
+    $("operations").innerHTML = "";
+    for (const op of d.operations) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${op.ordinal}</td><td>${op.operator}</td>
+        <td>${op.target_type}: <code>${op.target_id}</code></td>
+        <td><code>${JSON.stringify(op.expected_head)}</code></td>
+        <td><code>${JSON.stringify(op.current_head || null)}</code></td>
+        <td>${op.changed ? '<span class="pill bad">Changed</span>' : '<span class="pill ok">Matches</span>'}</td>`;
+      $("operations").appendChild(tr);
+    }
+    $("evaluations").innerHTML = "";
+    for (const ev of d.evaluations) {
+      const div = document.createElement("div");
+      div.className = "panel";
+      div.innerHTML = `<div><strong>${ev.overall_decision || "Pending"}</strong></div>
+        <div class="muted">Candidate Hash <code>${ev.candidate_hash}</code></div>
+        <table><thead><tr><th>Panel</th><th>Metric</th><th>Baseline</th><th>Candidate</th><th>Gate</th></tr></thead>
+        <tbody>${ev.metrics.map(m => `<tr><td>${m.panel}</td><td>${m.metric_name}</td>
+          <td>${m.baseline_value}</td><td>${m.candidate_value}</td>
+          <td>${m.gate_result === "pass" ? '<span class="pill ok">Pass</span>' : `<span class="pill bad">${m.gate_result}</span>`}</td></tr>`).join("")}
+        </tbody></table>`;
+      $("evaluations").appendChild(div);
+    }
+    $("approvals").innerHTML = "";
+    for (const a of d.approvals) {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td class="muted">${a.recorded_at || ""}</td><td>${a.decision}</td>
+        <td>${a.approved_risk_level || "-"}</td><td><code>${a.approved_candidate_hash}</code></td>
+        <td>${a.reason || ""}</td>`;
+      $("approvals").appendChild(tr);
+    }
+  } catch (e) { toast(e.message, true); }
+}
+
+function commandBody() {
+  return { scope_id: currentProposal.scope_id, actor_id: aid(), idempotency_key: uuid() };
+}
+
+async function decideProposal() {
+  if (!currentProposal) return;
+  const body = { ...commandBody(), decision: $("decision").value,
+                 reason: $("decide-reason").value };
+  const risk = $("risk").value; if (risk) body.approved_risk_level = risk;
+  try {
+    await api(`/console/api/proposals/${currentProposal.proposal_id}/decide`,
+      { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(body) });
+    toast("Decision submitted"); openDetail(currentProposal.proposal_id); loadProposals();
+  } catch (e) { toast(e.message, true); }
+}
+
+async function commitProposal() {
+  if (!currentProposal) return;
+  try {
+    await api(`/console/api/proposals/${currentProposal.proposal_id}/commit`,
+      { method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify(commandBody()) });
+    toast("Commit accepted"); openDetail(currentProposal.proposal_id); loadProposals();
+  } catch (e) { toast(e.message, true); }
+}
+
+async function requestReversal() {
+  if (!currentProposal) return;
+  const reason = prompt("Reversal reason:"); if (!reason) return;
+  try {
+    await api(`/console/api/reversals`, { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ ...commandBody(), original_proposal_id: currentProposal.proposal_id,
+                             reason, emergency: false }) });
+    toast("Reversal request submitted");
+  } catch (e) { toast(e.message, true); }
+}
+
+async function pinTarget() {
+  try {
+    await api(`/console/api/pins`, { method: "POST", headers: { "content-type": "application/json" },
+      body: JSON.stringify({ scope_id: sid(), actor_id: aid(), idempotency_key: uuid(),
+        target_type: $("pin-type").value, target_id: $("pin-target").value,
+        pin_status: $("pin-status").value, reason: "Console action" }) });
+    toast("Pin assertion submitted");
+  } catch (e) { toast(e.message, true); }
+}
+
+async function loadClaim() {
+  try {
+    const d = await api(`/console/api/claims/${$("claim-lookup").value.trim()}`);
+    $("claim-view").textContent = JSON.stringify(d, null, 2);
+  } catch (e) { toast(e.message, true); }
+}
+</script>
+</body>
+</html>

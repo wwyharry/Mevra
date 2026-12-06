@@ -1,0 +1,1697 @@
+{
+  "benchmark_version": "zh-retrieval-v1",
+  "bm25": {
+    "latency_ms_mean": 62.045,
+    "metrics": {
+      "conflict_recall": 1.0,
+      "counterevidence_recall": 1.0,
+      "explainability_rate": 1.0,
+      "key_evidence_recall": 1.0,
+      "post_filter_true_recall": 1.0
+    }
+  },
+  "bm25_report": {
+    "all_thresholds_passed": true,
+    "benchmark_version": "zh-retrieval-v1",
+    "doc_count": 128,
+    "filtered_leak_total": 0,
+    "generated_at": "2026-11-29T02:53:15.216483+00:00",
+    "items_per_query_mean": 24.0,
+    "latency_ms_mean": 62.045,
+    "metrics": {
+      "conflict_recall": 1.0,
+      "counterevidence_recall": 1.0,
+      "explainability_rate": 1.0,
+      "key_evidence_recall": 1.0,
+      "post_filter_true_recall": 1.0
+    },
+    "per_query": [
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 244.839,
+        "post_filter_true_recall": 1.0,
+        "query": "玄鸟电池续航",
+        "query_id": "q_conf_01"
+      },
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 62.117,
+        "post_filter_true_recall": 1.0,
+        "query": "青梧云平台并发能力",
+        "query_id": "q_conf_02"
+      },
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 62.462,
+        "post_filter_true_recall": 1.0,
+        "query": "白泽风控引擎误报率",
+        "query_id": "q_conf_03"
+      },
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 58.728,
+        "post_filter_true_recall": 1.0,
+        "query": "朱雀推荐系统点击率",
+        "query_id": "q_conf_04"
+      },
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 57.227,
+        "post_filter_true_recall": 1.0,
+        "query": "麒麟支付网关支付延迟",
+        "query_id": "q_conf_05"
+      },
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 56.739,
+        "post_filter_true_recall": 1.0,
+        "query": "鸿蒙车机系统启动时间",
+        "query_id": "q_conf_06"
+      },
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 59.328,
+        "post_filter_true_recall": 1.0,
+        "query": "玄武存储集群可用性",
+        "query_id": "q_conf_07"
+      },
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 60.572,
+        "post_filter_true_recall": 1.0,
+        "query": "苍梧大模型评测准确率",
+        "query_id": "q_conf_08"
+      },
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 57.973,
+        "post_filter_true_recall": 1.0,
+        "query": "灵犀语音识别字错率",
+        "query_id": "q_conf_09"
+      },
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 58.055,
+        "post_filter_true_recall": 1.0,
+        "query": "句芒编译器编译耗时",
+        "query_id": "q_conf_10"
+      },
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 60.721,
+        "post_filter_true_recall": 1.0,
+        "query": "夔牛消息队列吞吐量",
+        "query_id": "q_conf_11"
+      },
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 62.195,
+        "post_filter_true_recall": 1.0,
+        "query": "夫诸监控平台采集间隔",
+        "query_id": "q_conf_12"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 62.468,
+        "post_filter_true_recall": 1.0,
+        "query": "青梧云平台压力测试",
+        "query_id": "q_cnt_01"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 58.699,
+        "post_filter_true_recall": 1.0,
+        "query": "玄鸟电池循环寿命",
+        "query_id": "q_cnt_02"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 62.622,
+        "post_filter_true_recall": 1.0,
+        "query": "白泽风控引擎规则覆盖",
+        "query_id": "q_cnt_03"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 57.754,
+        "post_filter_true_recall": 1.0,
+        "query": "朱雀推荐系统实验结论",
+        "query_id": "q_cnt_04"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 56.928,
+        "post_filter_true_recall": 1.0,
+        "query": "麒麟支付网关容灾演练",
+        "query_id": "q_cnt_05"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 59.6,
+        "post_filter_true_recall": 1.0,
+        "query": "鸿蒙车机系统兼容性验收",
+        "query_id": "q_cnt_06"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 63.74,
+        "post_filter_true_recall": 1.0,
+        "query": "玄武存储集群数据校验",
+        "query_id": "q_cnt_07"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 82.873,
+        "post_filter_true_recall": 1.0,
+        "query": "苍梧大模型幻觉检测",
+        "query_id": "q_cnt_08"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 56.939,
+        "post_filter_true_recall": 1.0,
+        "query": "灵犀语音识别唤醒测试",
+        "query_id": "q_cnt_09"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 58.981,
+        "post_filter_true_recall": 1.0,
+        "query": "句芒编译器回归测试",
+        "query_id": "q_cnt_10"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 56.038,
+        "post_filter_true_recall": 1.0,
+        "query": "夔牛消息队列丢包测试",
+        "query_id": "q_cnt_11"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 63.737,
+        "post_filter_true_recall": 1.0,
+        "query": "夫诸监控平台告警准确率",
+        "query_id": "q_cnt_12"
+      },
+      {
+        "category": "mixed_entity",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 56.459,
+        "post_filter_true_recall": 1.0,
+        "query": "林书言澜舟科技检索中台",
+        "query_id": "q_mix_01"
+      },
+      {
+        "category": "mixed_entity",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 56.04,
+        "post_filter_true_recall": 1.0,
+        "query": "沧海数据云岫资本融资",
+        "query_id": "q_mix_02"
+      },
+      {
+        "category": "mixed_entity",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 53.669,
+        "post_filter_true_recall": 1.0,
+        "query": "南岭智驾沈砚秋路测",
+        "query_id": "q_mix_03"
+      },
+      {
+        "category": "mixed_entity",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 53.327,
+        "post_filter_true_recall": 1.0,
+        "query": "顾长风密钥销毁证明",
+        "query_id": "q_mix_04"
+      },
+      {
+        "category": "mixed_entity",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 57.225,
+        "post_filter_true_recall": 1.0,
+        "query": "鹏城实验室句芒编译器",
+        "query_id": "q_mix_05"
+      },
+      {
+        "category": "mixed_entity",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 57.117,
+        "post_filter_true_recall": 1.0,
+        "query": "玄鸟电池南岭智驾供货协议",
+        "query_id": "q_mix_06"
+      },
+      {
+        "category": "english_term",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 54.774,
+        "post_filter_true_recall": 1.0,
+        "query": "pgvector HNSW 召回率",
+        "query_id": "q_en_01"
+      },
+      {
+        "category": "english_term",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 52.579,
+        "post_filter_true_recall": 1.0,
+        "query": "ts_rank_cd BM25 差异",
+        "query_id": "q_en_02"
+      },
+      {
+        "category": "english_term",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 57.706,
+        "post_filter_true_recall": 1.0,
+        "query": "RRF 融合常数",
+        "query_id": "q_en_03"
+      },
+      {
+        "category": "english_term",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 53.315,
+        "post_filter_true_recall": 1.0,
+        "query": "UUIDv7 时间有序",
+        "query_id": "q_en_04"
+      },
+      {
+        "category": "number",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 58.487,
+        "post_filter_true_recall": 1.0,
+        "query": "P99 延迟吞吐基线",
+        "query_id": "q_num_01"
+      },
+      {
+        "category": "number",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 51.286,
+        "post_filter_true_recall": 1.0,
+        "query": "存储容量规划 PB",
+        "query_id": "q_num_02"
+      },
+      {
+        "category": "number",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 54.044,
+        "post_filter_true_recall": 1.0,
+        "query": "错误率第三季度",
+        "query_id": "q_num_03"
+      },
+      {
+        "category": "negation",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 55.718,
+        "post_filter_true_recall": 1.0,
+        "query": "自动降级不支持",
+        "query_id": "q_neg_01"
+      },
+      {
+        "category": "negation",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 54.145,
+        "post_filter_true_recall": 1.0,
+        "query": "未授权访问安全公告",
+        "query_id": "q_neg_02"
+      },
+      {
+        "category": "negation",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 57.943,
+        "post_filter_true_recall": 1.0,
+        "query": "零丢失不成立压测",
+        "query_id": "q_neg_03"
+      },
+      {
+        "category": "proper_noun",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 52.645,
+        "post_filter_true_recall": 1.0,
+        "query": "敦煌莫高窟数字化毫米级",
+        "query_id": "q_pn_01"
+      },
+      {
+        "category": "proper_noun",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 53.225,
+        "post_filter_true_recall": 1.0,
+        "query": "三星堆青铜神坛修复",
+        "query_id": "q_pn_02"
+      },
+      {
+        "category": "proper_noun",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 53.05,
+        "post_filter_true_recall": 1.0,
+        "query": "龙泉青瓷烧制技艺传承",
+        "query_id": "q_pn_03"
+      },
+      {
+        "category": "long_fragment",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 58.498,
+        "post_filter_true_recall": 1.0,
+        "query": "召回流程八个阶段轨迹",
+        "query_id": "q_long_01"
+      },
+      {
+        "category": "long_fragment",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 55.742,
+        "post_filter_true_recall": 1.0,
+        "query": "蓝绿重建投影校验切换",
+        "query_id": "q_long_02"
+      },
+      {
+        "category": "negation",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 58.514,
+        "post_filter_true_recall": 1.0,
+        "query": "青梧云平台十万并发压力测试容量扩容",
+        "query_id": "q_filter_01"
+      },
+      {
+        "category": "mixed_entity",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 59.25,
+        "post_filter_true_recall": 1.0,
+        "query": "澜舟科技青梧云平台降价调价",
+        "query_id": "q_filter_02"
+      }
+    ],
+    "query_count": 47,
+    "threshold_results": {
+      "conflict_recall": true,
+      "counterevidence_recall": true,
+      "explainability_rate": true,
+      "key_evidence_recall": true,
+      "post_filter_true_recall": true
+    },
+    "thresholds": {
+      "min_conflict_recall": 0.7,
+      "min_counterevidence_recall": 0.7,
+      "min_explainability_rate": 0.95,
+      "min_key_evidence_recall": 0.7,
+      "min_post_filter_true_recall": 0.6
+    },
+    "vector_index_mode": "exact_scan"
+  },
+  "decision": "delete",
+  "decision_rule": {
+    "max_latency_ratio_if_recall_not_worse": 0.7,
+    "min_key_recall_gain": 0.05
+  },
+  "gin": {
+    "latency_ms_mean": 57.585,
+    "metrics": {
+      "conflict_recall": 1.0,
+      "counterevidence_recall": 1.0,
+      "explainability_rate": 1.0,
+      "key_evidence_recall": 1.0,
+      "post_filter_true_recall": 1.0
+    }
+  },
+  "gin_report": {
+    "all_thresholds_passed": true,
+    "benchmark_version": "zh-retrieval-v1",
+    "doc_count": 128,
+    "filtered_leak_total": 0,
+    "generated_at": "2026-11-29T02:53:12.299526+00:00",
+    "items_per_query_mean": 24.0,
+    "latency_ms_mean": 57.585,
+    "metrics": {
+      "conflict_recall": 1.0,
+      "counterevidence_recall": 1.0,
+      "explainability_rate": 1.0,
+      "key_evidence_recall": 1.0,
+      "post_filter_true_recall": 1.0
+    },
+    "per_query": [
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 84.187,
+        "post_filter_true_recall": 1.0,
+        "query": "玄鸟电池续航",
+        "query_id": "q_conf_01"
+      },
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 60.919,
+        "post_filter_true_recall": 1.0,
+        "query": "青梧云平台并发能力",
+        "query_id": "q_conf_02"
+      },
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 63.148,
+        "post_filter_true_recall": 1.0,
+        "query": "白泽风控引擎误报率",
+        "query_id": "q_conf_03"
+      },
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 58.469,
+        "post_filter_true_recall": 1.0,
+        "query": "朱雀推荐系统点击率",
+        "query_id": "q_conf_04"
+      },
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 55.851,
+        "post_filter_true_recall": 1.0,
+        "query": "麒麟支付网关支付延迟",
+        "query_id": "q_conf_05"
+      },
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 57.414,
+        "post_filter_true_recall": 1.0,
+        "query": "鸿蒙车机系统启动时间",
+        "query_id": "q_conf_06"
+      },
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 57.261,
+        "post_filter_true_recall": 1.0,
+        "query": "玄武存储集群可用性",
+        "query_id": "q_conf_07"
+      },
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 59.276,
+        "post_filter_true_recall": 1.0,
+        "query": "苍梧大模型评测准确率",
+        "query_id": "q_conf_08"
+      },
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 56.696,
+        "post_filter_true_recall": 1.0,
+        "query": "灵犀语音识别字错率",
+        "query_id": "q_conf_09"
+      },
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 57.782,
+        "post_filter_true_recall": 1.0,
+        "query": "句芒编译器编译耗时",
+        "query_id": "q_conf_10"
+      },
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 60.627,
+        "post_filter_true_recall": 1.0,
+        "query": "夔牛消息队列吞吐量",
+        "query_id": "q_conf_11"
+      },
+      {
+        "category": "conflict",
+        "conflict_recall": 1.0,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 62.774,
+        "post_filter_true_recall": 1.0,
+        "query": "夫诸监控平台采集间隔",
+        "query_id": "q_conf_12"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 62.51,
+        "post_filter_true_recall": 1.0,
+        "query": "青梧云平台压力测试",
+        "query_id": "q_cnt_01"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 57.877,
+        "post_filter_true_recall": 1.0,
+        "query": "玄鸟电池循环寿命",
+        "query_id": "q_cnt_02"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 61.918,
+        "post_filter_true_recall": 1.0,
+        "query": "白泽风控引擎规则覆盖",
+        "query_id": "q_cnt_03"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 57.505,
+        "post_filter_true_recall": 1.0,
+        "query": "朱雀推荐系统实验结论",
+        "query_id": "q_cnt_04"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 55.695,
+        "post_filter_true_recall": 1.0,
+        "query": "麒麟支付网关容灾演练",
+        "query_id": "q_cnt_05"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 59.668,
+        "post_filter_true_recall": 1.0,
+        "query": "鸿蒙车机系统兼容性验收",
+        "query_id": "q_cnt_06"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 62.844,
+        "post_filter_true_recall": 1.0,
+        "query": "玄武存储集群数据校验",
+        "query_id": "q_cnt_07"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 56.928,
+        "post_filter_true_recall": 1.0,
+        "query": "苍梧大模型幻觉检测",
+        "query_id": "q_cnt_08"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 56.097,
+        "post_filter_true_recall": 1.0,
+        "query": "灵犀语音识别唤醒测试",
+        "query_id": "q_cnt_09"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 58.202,
+        "post_filter_true_recall": 1.0,
+        "query": "句芒编译器回归测试",
+        "query_id": "q_cnt_10"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 55.916,
+        "post_filter_true_recall": 1.0,
+        "query": "夔牛消息队列丢包测试",
+        "query_id": "q_cnt_11"
+      },
+      {
+        "category": "counterevidence",
+        "conflict_recall": null,
+        "counterevidence_recall": 1.0,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 62.445,
+        "post_filter_true_recall": 1.0,
+        "query": "夫诸监控平台告警准确率",
+        "query_id": "q_cnt_12"
+      },
+      {
+        "category": "mixed_entity",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 55.369,
+        "post_filter_true_recall": 1.0,
+        "query": "林书言澜舟科技检索中台",
+        "query_id": "q_mix_01"
+      },
+      {
+        "category": "mixed_entity",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 54.516,
+        "post_filter_true_recall": 1.0,
+        "query": "沧海数据云岫资本融资",
+        "query_id": "q_mix_02"
+      },
+      {
+        "category": "mixed_entity",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 54.446,
+        "post_filter_true_recall": 1.0,
+        "query": "南岭智驾沈砚秋路测",
+        "query_id": "q_mix_03"
+      },
+      {
+        "category": "mixed_entity",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 52.959,
+        "post_filter_true_recall": 1.0,
+        "query": "顾长风密钥销毁证明",
+        "query_id": "q_mix_04"
+      },
+      {
+        "category": "mixed_entity",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 57.264,
+        "post_filter_true_recall": 1.0,
+        "query": "鹏城实验室句芒编译器",
+        "query_id": "q_mix_05"
+      },
+      {
+        "category": "mixed_entity",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 57.983,
+        "post_filter_true_recall": 1.0,
+        "query": "玄鸟电池南岭智驾供货协议",
+        "query_id": "q_mix_06"
+      },
+      {
+        "category": "english_term",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 54.858,
+        "post_filter_true_recall": 1.0,
+        "query": "pgvector HNSW 召回率",
+        "query_id": "q_en_01"
+      },
+      {
+        "category": "english_term",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 52.912,
+        "post_filter_true_recall": 1.0,
+        "query": "ts_rank_cd BM25 差异",
+        "query_id": "q_en_02"
+      },
+      {
+        "category": "english_term",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 57.048,
+        "post_filter_true_recall": 1.0,
+        "query": "RRF 融合常数",
+        "query_id": "q_en_03"
+      },
+      {
+        "category": "english_term",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 51.244,
+        "post_filter_true_recall": 1.0,
+        "query": "UUIDv7 时间有序",
+        "query_id": "q_en_04"
+      },
+      {
+        "category": "number",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 58.207,
+        "post_filter_true_recall": 1.0,
+        "query": "P99 延迟吞吐基线",
+        "query_id": "q_num_01"
+      },
+      {
+        "category": "number",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 50.466,
+        "post_filter_true_recall": 1.0,
+        "query": "存储容量规划 PB",
+        "query_id": "q_num_02"
+      },
+      {
+        "category": "number",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 52.505,
+        "post_filter_true_recall": 1.0,
+        "query": "错误率第三季度",
+        "query_id": "q_num_03"
+      },
+      {
+        "category": "negation",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 55.59,
+        "post_filter_true_recall": 1.0,
+        "query": "自动降级不支持",
+        "query_id": "q_neg_01"
+      },
+      {
+        "category": "negation",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 54.924,
+        "post_filter_true_recall": 1.0,
+        "query": "未授权访问安全公告",
+        "query_id": "q_neg_02"
+      },
+      {
+        "category": "negation",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 57.712,
+        "post_filter_true_recall": 1.0,
+        "query": "零丢失不成立压测",
+        "query_id": "q_neg_03"
+      },
+      {
+        "category": "proper_noun",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 52.942,
+        "post_filter_true_recall": 1.0,
+        "query": "敦煌莫高窟数字化毫米级",
+        "query_id": "q_pn_01"
+      },
+      {
+        "category": "proper_noun",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 52.178,
+        "post_filter_true_recall": 1.0,
+        "query": "三星堆青铜神坛修复",
+        "query_id": "q_pn_02"
+      },
+      {
+        "category": "proper_noun",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 51.911,
+        "post_filter_true_recall": 1.0,
+        "query": "龙泉青瓷烧制技艺传承",
+        "query_id": "q_pn_03"
+      },
+      {
+        "category": "long_fragment",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 58.517,
+        "post_filter_true_recall": 1.0,
+        "query": "召回流程八个阶段轨迹",
+        "query_id": "q_long_01"
+      },
+      {
+        "category": "long_fragment",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 55.536,
+        "post_filter_true_recall": 1.0,
+        "query": "蓝绿重建投影校验切换",
+        "query_id": "q_long_02"
+      },
+      {
+        "category": "negation",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 57.017,
+        "post_filter_true_recall": 1.0,
+        "query": "青梧云平台十万并发压力测试容量扩容",
+        "query_id": "q_filter_01"
+      },
+      {
+        "category": "mixed_entity",
+        "conflict_recall": null,
+        "counterevidence_recall": null,
+        "degraded_capabilities": [
+          "summary:projection_unavailable",
+          "vector_exact_scan"
+        ],
+        "filtered_leak_count": 0,
+        "filtered_leaks": [],
+        "item_count": 24,
+        "key_evidence_recall": 1.0,
+        "latency_ms": 58.376,
+        "post_filter_true_recall": 1.0,
+        "query": "澜舟科技青梧云平台降价调价",
+        "query_id": "q_filter_02"
+      }
+    ],
+    "query_count": 47,
+    "threshold_results": {
+      "conflict_recall": true,
+      "counterevidence_recall": true,
+      "explainability_rate": true,
+      "key_evidence_recall": true,
+      "post_filter_true_recall": true
+    },
+    "thresholds": {
+      "min_conflict_recall": 0.7,
+      "min_counterevidence_recall": 0.7,
+      "min_explainability_rate": 0.95,
+      "min_key_evidence_recall": 0.7,
+      "min_post_filter_true_recall": 0.6
+    },
+    "vector_index_mode": "exact_scan"
+  },
+  "key_recall_gain": 0.0,
+  "latency_ratio": 1.0775,
+  "recall_not_worse": true
+}

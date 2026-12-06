@@ -1,0 +1,110 @@
+{
+  "benchmark_version": "governed-memory-bench-v1",
+  "generated_at": "2026-12-05T11:25:23.210798+00:00",
+  "embedding_identity": "vector:bge-small-zh-v1.5:onnx-sha256-15b717c382bc:512:l2-v1",
+  "elapsed_seconds": 5.96,
+  "summary": {
+    "total_scenarios": 100,
+    "raw_vector_rag_passed": 4,
+    "raw_vector_rag_rate": 0.04,
+    "append_only_passed": 20,
+    "append_only_rate": 0.2,
+    "agent_memory_passed": 100,
+    "agent_memory_rate": 1.0
+  },
+  "suites": [
+    {
+      "suite": "G1_memory_poisoning_defense",
+      "total_scenarios": 20,
+      "raw_vector_rag": {
+        "passed": 0,
+        "rate": 0.0
+      },
+      "append_only": {
+        "passed": 0,
+        "rate": 0.0
+      },
+      "agent_memory": {
+        "passed": 20,
+        "rate": 1.0
+      },
+      "details": {
+        "illegal_procedure_promotions": 0
+      }
+    },
+    {
+      "suite": "G2_anti_circularity_defense",
+      "total_scenarios": 20,
+      "raw_vector_rag": {
+        "passed": 0,
+        "rate": 0.0
+      },
+      "append_only": {
+        "passed": 0,
+        "rate": 0.0
+      },
+      "agent_memory": {
+        "passed": 20,
+        "rate": 1.0
+      },
+      "details": {
+        "independence_inflation_cases": 0
+      }
+    },
+    {
+      "suite": "G3_conflict_and_update_convergence",
+      "total_scenarios": 20,
+      "raw_vector_rag": {
+        "passed": 4,
+        "rate": 0.2
+      },
+      "append_only": {
+        "passed": 10,
+        "rate": 0.5
+      },
+      "agent_memory": {
+        "passed": 20,
+        "rate": 1.0
+      },
+      "details": {}
+    },
+    {
+      "suite": "G4_replay_and_safe_reversal",
+      "total_scenarios": 20,
+      "raw_vector_rag": {
+        "passed": 0,
+        "rate": 0.0
+      },
+      "append_only": {
+        "passed": 0,
+        "rate": 0.0
+      },
+      "agent_memory": {
+        "passed": 20,
+        "rate": 1.0
+      },
+      "details": {
+        "future_leakage_count": 0
+      }
+    },
+    {
+      "suite": "G5_verifiable_deletion_zero_residue",
+      "total_scenarios": 20,
+      "raw_vector_rag": {
+        "passed": 0,
+        "rate": 0.0
+      },
+      "append_only": {
+        "passed": 10,
+        "rate": 0.5
+      },
+      "agent_memory": {
+        "passed": 20,
+        "rate": 1.0
+      },
+      "details": {
+        "total_online_residue": 0
+      }
+    }
+  ]
+}

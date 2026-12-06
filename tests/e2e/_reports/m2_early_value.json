@@ -1,0 +1,53 @@
+{
+  "arms": {
+    "append_only": {
+      "answer_policy": "最早捕获值（无有效性/信任收敛）",
+      "post_correction_error_tasks": 20,
+      "stale_belief_tasks": 20,
+      "success_count": 20,
+      "success_rate": 0.5,
+      "task_count": 40
+    },
+    "minimal_evolution": {
+      "answer_policy": "确定性信念重估后的当前被支持值",
+      "post_correction_error_tasks": 0,
+      "stale_belief_tasks": 0,
+      "success_count": 40,
+      "success_rate": 1.0,
+      "task_count": 40
+    },
+    "no_memory": {
+      "answer_policy": "始终 unknown（无持久记忆）",
+      "post_correction_error_tasks": 20,
+      "stale_belief_tasks": 0,
+      "success_count": 0,
+      "success_rate": 0.0,
+      "task_count": 40
+    }
+  },
+  "conclusion": "在该 40 任务小样本上，append-only 因同源重复与纠正不收敛而读取陈旧值；确定性信念重估（最小演化闭环）在纠正后立即收敛到被支持值。结论仅用于 M2 阶段投入校准，不把单次提升外推为普遍收益。",
+  "deltas": {
+    "append_only_minus_no_memory": 0.5,
+    "minimal_evolution_minus_append_only": 0.5
+  },
+  "doc_ref": "可演化Agent_Memory_总体设计与工程实施文档.md §20.3 / §19.8",
+  "report_version": "m2-early-value-v1",
+  "retrieval_e2e": {
+    "data_only_policy_packages": 10,
+    "packages_with_provenance": 10,
+    "recalls": 10,
+    "subject_count": 10,
+    "subjects_with_correction_visible": 10,
+    "subjects_with_own_evidence": 10
+  },
+  "steps_per_subject": [
+    "introduce",
+    "reinforce",
+    "correction",
+    "post_correction"
+  ],
+  "stub_disclosure": "答案合成为确定性 stub（不调用真实 LLM）；记忆存储/证据链接/信念重估/投影检索全部走真实服务 API 与真实 PostgreSQL。",
+  "subject_count": 10,
+  "task_count": 40,
+  "taskflow_version": "m2-early-value-zh-v1"
+}

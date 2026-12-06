@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "mevra": {
+      "command": "mevra",
+      "args": [
+        "mcp",
+        "--api-url",
+        "http://127.0.0.1:8760",
+        "--workspace",
+        "default"
+      ]
+    }
+  }
+}

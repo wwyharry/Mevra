@@ -1,0 +1,108 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mevra"
+version = "0.1.0"
+description = "Mevra: verifiable, replayable, and governed epistemic memory engine for long-horizon AI agents"
+readme = "README.md"
+requires-python = ">=3.13"
+license = { text = "AGPL-3.0-only" }
+dependencies = [
+    "sqlalchemy>=2.0.43",
+    "psycopg[binary]>=3.2.9",
+    "pgvector>=0.5",
+    "alembic>=1.16",
+    "pydantic>=2.12",
+    "pydantic-settings>=2.10",
+    "fastapi>=0.128",
+    "uvicorn>=0.38",
+    "typer>=0.19",
+    "jieba>=0.42.1",
+    "cryptography>=46",
+    "keyring>=25.7",
+    "platformdirs>=4.4",
+    "apscheduler>=3.11,<4",
+    "tzdata>=2025.2",
+    "httpx>=0.28",
+    "python-multipart>=0.0.20",
+]
+
+[project.optional-dependencies]
+onnx = [
+    "onnxruntime>=1.23",
+    "tokenizers>=0.22",
+]
+dev = [
+    "pytest>=8.4",
+    "pytest-cov>=6.2",
+    "hypothesis>=6.135",
+    "ruff>=0.14",
+    "mypy>=1.18",
+    "psycopg[pool]>=3.2.9",
+]
+
+[project.urls]
+Homepage = "https://github.com/wwyharry/Mevra"
+Repository = "https://github.com/wwyharry/Mevra"
+Issues = "https://github.com/wwyharry/Mevra/issues"
+
+[project.scripts]
+mevra = "agent_memory.cli.main:main"
+agent-memory = "agent_memory.cli.main:main"
+
+[tool.hatch.build]
+exclude = ["**/__pycache__/**", "**/*.pyc"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mevra", "src/agent_memory"]
+
+# Bundle Alembic configuration and migrations inside the wheel so `pip install .`
+# works standalone without requiring the source repository.
+[tool.hatch.build.targets.wheel.force-include]
+"alembic.ini" = "agent_memory/_bundled/alembic.ini"
+"migrations" = "agent_memory/_bundled/migrations"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --strict-markers"
+markers = [
+    "integration: integration tests requiring a live PostgreSQL instance",
+    "replay: historical replay and zero-leakage tests",
+    "security: adversarial security and deletion-residue tests",
+    "recovery: fault-injection and crash-recovery tests",
+    "platform: cross-platform filesystem and encoding tests",
+    "evaluation: long-horizon evaluation suites (slower)",
+]
+filterwarnings = ["error::DeprecationWarning:agent_memory.*"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py313"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "N", "UP", "B", "A", "C4", "SIM", "RUF"]
+ignore = [
+    "B008",     # FastAPI Depends() default parameter idiom
+    "SIM108",   # Ternary expression not mandatory
+    "RUF001",   # Fullwidth punctuation in multilingual test fixtures/comments
+    "RUF002",   # Fullwidth punctuation in multilingual docstrings
+    "RUF003",   # Fullwidth punctuation in multilingual comments
+    "RUF012",   # ClassVar annotation not mandatory
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["N802", "N803", "N806", "B011"]
+
+[tool.mypy]
+python_version = "3.13"
+mypy_path = "src"
+packages = ["mevra", "agent_memory"]
+warn_unused_configs = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+disallow_untyped_defs = false
+check_untyped_defs = true
+ignore_missing_imports = true
