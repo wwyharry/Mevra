@@ -38,7 +38,7 @@ jobs:
           import pathlib, sys
           bad = []
           for p in pathlib.Path(".").rglob("*"):
-              if not p.is_file() or ".git" in p.parts or ".venv" in p.parts:
+              if not p.is_file() or set(p.parts) & {".git", ".venv", ".ruff_cache", ".pytest_cache", ".mypy_cache"}:
                   continue
               if p.suffix in {".png", ".jpg", ".whl", ".pyc"}:
                   continue
@@ -89,12 +89,15 @@ jobs:
       - name: PostgreSQL (macOS - Homebrew + pgvector)
         if: runner.os == 'macOS'
         run: |
-          brew install postgresql@17 pgvector || true
-          brew services start postgresql@17
+          brew install pgvector
+          PG_FORMULA=$(brew deps --installed pgvector | grep '^postgresql' | sort -V | tail -n 1)
+          echo "Using Homebrew PostgreSQL formula matching pgvector: $PG_FORMULA"
+          PG_PREFIX=$(brew --prefix "$PG_FORMULA")
+          brew services start "$PG_FORMULA"
           for i in $(seq 1 60); do
-            /opt/homebrew/opt/postgresql@17/bin/pg_isready -h 127.0.0.1 && break || sleep 2
+            "$PG_PREFIX/bin/pg_isready" -h 127.0.0.1 && break || sleep 2
           done
-          PATH="/opt/homebrew/opt/postgresql@17/bin:$PATH"
+          PATH="$PG_PREFIX/bin:$PATH"
           createuser -s agent_memory_migrator || true
           psql -d postgres -c "ALTER ROLE agent_memory_migrator PASSWORD '$AGENT_MEMORY_DB_PASSWORD';" || true
           psql -d postgres -c "CREATE DATABASE agent_memory_test OWNER agent_memory_migrator;"

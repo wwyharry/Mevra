@@ -287,7 +287,7 @@ class TaskScheduler:
             return False
         from apscheduler.schedulers.background import BackgroundScheduler
 
-        sched = BackgroundScheduler(timezone="utc")
+        sched = BackgroundScheduler(timezone="UTC")
         for spec in self._specs:
             sched.add_job(
                 self._tick,
