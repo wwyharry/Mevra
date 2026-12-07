@@ -21,7 +21,7 @@ from collections.abc import Mapping, Sequence
 from datetime import datetime, timezone
 from typing import Any
 
-from sqlalchemy import delete, select, text
+from sqlalchemy import delete, func, literal_column, select, text
 from sqlalchemy.dialects.postgresql import insert as pg_insert
 from sqlalchemy.orm import Session
 
@@ -360,7 +360,13 @@ class SummaryProjector(BaseProjector):
         revived = session.execute(
             text(
                 "SELECT count(*) FROM projection.summaries s "
-                "JOIN core.tombstones t ON t.target_token = s.target_id::text "
+                "JOIN core.tombstones t ON ("
+                "  t.target_token = s.target_id::text "
+                "  OR jsonb_path_exists("
+                "    s.source_manifest_json, '$.** ? (@ == $id)', "
+                "    jsonb_build_object('id', t.target_token)"
+                "  )"
+                ") "
                 "WHERE s.projection_version = :v"
             ),
             {"v": self._version},
@@ -412,7 +418,12 @@ class SummaryProjector(BaseProjector):
         result = session.execute(
             delete(Summary).where(
                 Summary.projection_version == self._version,
-                Summary.target_id == token_uuid,
+                (Summary.target_id == token_uuid)
+                | func.jsonb_path_exists(
+                    Summary.source_manifest_json,
+                    literal_column("'$.** ? (@ == $id)'::jsonpath"),
+                    func.jsonb_build_object("id", str(token_uuid)),
+                ),
             )
         )
         return int(result.rowcount or 0)

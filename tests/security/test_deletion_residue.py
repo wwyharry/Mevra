@@ -406,3 +406,127 @@ def test_survivor_recompute_correction_chain_correct(test_dsn, tmp_path) -> None
         report = verify_residues(env, deletion_request_id=rid)
         assert report["ok"] is True
         del rid
+
+
+# --------------------------------------------------------------------------- #
+# 6. Composite downstream summary invalidation via source_manifest_json
+# --------------------------------------------------------------------------- #
+def test_deletion_purges_composite_downstream_summary_by_manifest(test_dsn, tmp_path) -> None:
+    """Deleting a retracted segment must invalidate parent composite summaries whose
+    `source_manifest_json` folded that segment, while leaving unrelated summaries intact.
+    """
+    from datetime import UTC, datetime
+
+    from agent_memory.infrastructure.db.models_projection import Summary
+
+    with app_env(test_dsn, tmp_path) as env:
+        world = _seed_world(env)
+        parent_episode_id = uuid.uuid4()
+        unrelated_episode_id = uuid.uuid4()
+        composite_summary_id = uuid.uuid4()
+        unrelated_summary_id = uuid.uuid4()
+
+        with env.session_factory() as session:
+            # Parent composite summary whose target_id is an episode container (not world.segment_id),
+            # folding both the retracted segment (world.segment_id) and surviving segment (world.segment2_id).
+            session.add(
+                Summary(
+                    summary_id=composite_summary_id,
+                    projection_version="summaries-v1",
+                    scope_id=uuid.UUID(world.scope_id),
+                    target_type="episode",
+                    target_id=parent_episode_id,
+                    target_version_id=None,
+                    summary_text=f"Folded summary mentioning {SEGMENT_TEXT} and surviving facts.",
+                    summary_hash="a" * 64,
+                    template_version="v1",
+                    model_identity="test-model",
+                    source_manifest_json=[
+                        {"segment_id": world.segment_id, "content_sha256": "1" * 64},
+                        {"segment_id": world.segment2_id, "content_sha256": "2" * 64},
+                    ],
+                    coverage_json={"included_segments": 2},
+                    omissions_json={},
+                    last_event_seq=1,
+                    created_at=datetime.now(UTC),
+                )
+            )
+            # Unrelated composite summary referencing only surviving segment (world.segment2_id).
+            session.add(
+                Summary(
+                    summary_id=unrelated_summary_id,
+                    projection_version="summaries-v1",
+                    scope_id=uuid.UUID(world.scope_id),
+                    target_type="episode",
+                    target_id=unrelated_episode_id,
+                    target_version_id=None,
+                    summary_text="Unrelated episode summary with surviving facts only.",
+                    summary_hash="b" * 64,
+                    template_version="v1",
+                    model_identity="test-model",
+                    source_manifest_json=[
+                        {"segment_id": world.segment2_id, "content_sha256": "2" * 64},
+                    ],
+                    coverage_json={"included_segments": 1},
+                    omissions_json={},
+                    last_event_seq=1,
+                    created_at=datetime.now(UTC),
+                )
+            )
+            session.commit()
+
+        rid = _run_deletion(env, world)
+
+        # Parent composite summary referencing the retracted segment must be purged
+        assert (
+            _count(
+                env,
+                "SELECT count(*) FROM projection.summaries WHERE summary_id = :sid",
+                sid=str(composite_summary_id),
+            )
+            == 0
+        )
+        # Unrelated summary referencing only live segments must remain intact
+        assert (
+            _count(
+                env,
+                "SELECT count(*) FROM projection.summaries WHERE summary_id = :sid",
+                sid=str(unrelated_summary_id),
+            )
+            == 1
+        )
+        # Dual-channel verification reports zero residue
+        report = verify_residues(env, deletion_request_id=rid)
+        assert report["ok"] is True
+        assert report["channel_reference"]["residues"] == []
+        assert report["channel_sampling"]["residues"] == []
+
+        # Adversarial check: if a leaked composite summary referencing the deleted segment
+        # appears later, channel_reference detects it via `summaries_source_manifest`
+        with env.session_factory() as session:
+            session.add(
+                Summary(
+                    summary_id=uuid.uuid4(),
+                    projection_version="summaries-v1",
+                    scope_id=uuid.UUID(world.scope_id),
+                    target_type="episode",
+                    target_id=uuid.uuid4(),
+                    target_version_id=None,
+                    summary_text="Leaked composite summary.",
+                    summary_hash="c" * 64,
+                    template_version="v1",
+                    model_identity="test-model",
+                    source_manifest_json=[
+                        {"segment_id": world.segment_id, "content_sha256": "1" * 64},
+                    ],
+                    coverage_json={"included_segments": 1},
+                    omissions_json={},
+                    last_event_seq=1,
+                    created_at=datetime.now(UTC),
+                )
+            )
+            session.commit()
+        leaked_report = verify_residues(env, deletion_request_id=rid)
+        assert leaked_report["ok"] is False
+        stores = {r["store"] for r in leaked_report["channel_reference"]["residues"]}
+        assert "summaries_source_manifest" in stores

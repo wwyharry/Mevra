@@ -45,7 +45,7 @@ from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from typing import TYPE_CHECKING, Any
 
-from sqlalchemy import cast, delete, or_, select, String, text, update
+from sqlalchemy import String, cast, delete, func, literal_column, or_, select, text, update
 from sqlalchemy.orm import Session
 
 from agent_memory.domain import event_types as et
@@ -498,6 +498,15 @@ def _purge_one(
     env.ledger.notify_wakeup()
 
 
+def _summary_manifest_references(tid: uuid.UUID) -> Any:
+    """Match composite summaries whose `source_manifest_json` references `tid` (exact JSONB equality)."""
+    return func.jsonb_path_exists(
+        Summary.source_manifest_json,
+        literal_column("'$.** ? (@ == $id)'::jsonpath"),
+        func.jsonb_build_object("id", str(tid)),
+    )
+
+
 def _purge_derived_rows(
     session: Session, resolved: ResolvedDeletion, target_type: str, target_id: str
 ) -> dict[str, int]:
@@ -526,7 +535,11 @@ def _purge_derived_rows(
     )
     _run(
         "summaries",
-        delete(Summary).where((Summary.target_id == tid) | (Summary.target_version_id == tid)),
+        delete(Summary).where(
+            (Summary.target_id == tid)
+            | (Summary.target_version_id == tid)
+            | _summary_manifest_references(tid)
+        ),
     )
     _run(
         "current_beliefs",
@@ -929,6 +942,7 @@ def _verify_reference_tables(
                 ),
                 ("graph_edges", (GraphEdge.from_id == tid) | (GraphEdge.to_id == tid)),
                 ("summaries", (Summary.target_id == tid) | (Summary.target_version_id == tid)),
+                ("summaries_source_manifest", _summary_manifest_references(tid)),
                 ("package_item_refs", PackageItemRef.target_id == tid),
                 # Current belief view (§6.12): no readable rows may remain for deleted
                 # claims/versions/revisions
@@ -985,7 +999,9 @@ def _verify_post_freeze_writes(
              GraphEdge.last_event_seq),
             (
                 "summaries",
-                (Summary.target_id == tid) | (Summary.target_version_id == tid),
+                (Summary.target_id == tid)
+                | (Summary.target_version_id == tid)
+                | _summary_manifest_references(tid),
                 Summary.last_event_seq,
             ),
             (
@@ -1035,6 +1051,7 @@ def _select_any(name: str, cond: Any) -> Any:
         "embeddings": Embedding,
         "graph_edges": GraphEdge,
         "summaries": Summary,
+        "summaries_source_manifest": Summary,
         "package_item_refs": PackageItemRef,
         "current_beliefs": CurrentBelief,
         "search_documents_source_segment": SearchDocument,
